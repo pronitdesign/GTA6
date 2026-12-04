@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GTA VI — Concept</title>
+<meta name="description" content="Unofficial cinematic landing page concept for Grand Theft Auto VI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero/f_001.jpg">
+<link rel="stylesheet" href="styles.css?v=9">
+</head>
+<body>
+
+<!-- 00 · HEADER -->
+<header class="nav" id="nav">
+  <nav class="nav__links" aria-label="Main">
+    <a href="#hero" data-scroll="#hero">The Game</a>
+    <a href="#explore" data-scroll="#explore">Explore</a>
+    <a href="#reveal" data-scroll="#reveal">Editions</a>
+  </nav>
+  <a class="nav__logo" href="#hero" data-scroll="#hero" aria-label="GTA VI — top">
+    <img src="assets/logos/gta6.svg" alt="GTA VI">
+  </a>
+  <div class="nav__actions">
+    <button class="nav__cart" id="cartBtn" aria-label="Open cart">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="nav__count" id="cartCount">0</span>
+    </button>
+    <a class="btn btn--primary btn--sm" href="#product" data-scroll="#product">Buy Now</a>
+  </div>
+</header>
+
+<!-- persistent 3D canvas (sections 3 + 4) -->
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- foreground typography layer: sits IN FRONT of the 3D case -->
+<div class="fg" id="fg" aria-hidden="true">
+  <svg class="ribbon ribbon--front" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs><clipPath id="frontClip"><rect x="0" y="0" width="720" height="900"/></clipPath></defs>
+    <g clip-path="url(#frontClip)">
+      <text><textPath href="#ribbonPath" class="ribbon__text" startOffset="0%">MORE THAN A GAME • OWN THE CHAOS • MAKE IT YOURS • MORE THAN A GAME • OWN THE CHAOS • MAKE IT YOURS • MORE THAN A GAME • OWN THE CHAOS •</textPath></text>
+    </g>
+  </svg>
+  <h2 class="fg__word" id="fgChaos">CHAOS.</h2>
+</div>
+
+<main>
+  <!-- 01 · HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__stage">
+      <canvas class="hero__canvas" id="heroCanvas"></canvas>
+      <div class="hero__shade"></div>
+      <div class="hero__content" id="heroContent">
+        <div class="hero__left">
+          <h1 class="display hero__title">The city<br>is yours.</h1>
+        </div>
+        <div class="hero__right">
+          <p class="hero__desc">A new era of Grand Theft Auto begins. Welcome to Leonida, where every move has consequences.</p>
+          <a class="btn btn--primary" href="#explore" data-scroll="#explore">Explore the Game</a>
+        </div>
+      </div>
+      <p class="hero__closing display" id="heroClosing">Your story starts here.</p>
+      <div class="hero__fade" id="heroFade"></div>
+    </div>
+  </section>
+
+  <!-- 02 · EXPLORE -->
+  <section class="explore" id="explore">
+    <div class="explore__stage">
+      <canvas class="explore__video" id="exploreCanvas"></canvas>
+      <div class="explore__shade"></div>
+      <div class="stack">
+        <article class="card" data-card>
+          <div class="card__copy">
+            <p class="card__cat">01 / Open World</p>
+            <h3 class="display">Paradise has a dark side.</h3>
+            <p>Explore the sun-soaked streets, beaches, and backroads of Leonida. Every corner has a story waiting to unfold.</p>
+            <a class="btn btn--primary card__cta" href="#product" data-scroll="#product">Explore Vice City</a>
+          </div>
+          <div class="card__blur" style="background-image:url(assets/img/card1-blur.jpg)"></div><div class="card__dim"></div>
+          <div class="card__media"><img src="assets/img/card1.jpg" alt="Palm-lined Vice City boulevard at sunset"></div>
+        </article>
+        <article class="card" data-card>
+          <div class="card__copy">
+            <p class="card__cat">02 / Freedom</p>
+            <h3 class="display">Live without limits.</h3>
+            <p>Take the wheel. Chase the thrill. Make every moment your own in a world built for freedom.</p>
+            <a class="btn btn--primary card__cta" href="#product" data-scroll="#product">Own the streets</a>
+          </div>
+          <div class="card__blur" style="background-image:url(assets/img/card2-blur.jpg)"></div><div class="card__dim"></div>
+          <div class="card__media"><img src="assets/img/card2.jpg" alt="Sports car speeding through neon Vice City, chased by police"></div>
+        </article>
+        <article class="card" data-card>
+          <div class="card__copy">
+            <p class="card__cat">03 / The Story</p>
+            <h3 class="display">Trust is everything.</h3>
+            <p>Two lives. One dangerous game. Jason and Lucia will have to rely on each other to survive.</p>
+            <a class="btn btn--primary card__cta" href="#product" data-scroll="#product">Meet Jason &amp; Lucia</a>
+          </div>
+          <div class="card__blur" style="background-image:url(assets/img/card3-blur.jpg)"></div><div class="card__dim"></div>
+          <div class="card__media"><img src="assets/img/card3.jpg" alt="Jason and Lucia standing by a car at night"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · THE REVEAL (stage sits BEHIND the 3D canvas) -->
+  <section class="reveal" id="reveal">
+    <div class="reveal__stage" id="revealStage">
+      <div class="reveal__glow" id="revealGlow"></div>
+      <p class="eyebrow reveal__eyebrow" id="rvEyebrow">The next chapter</p>
+      <svg class="ribbon ribbon--back" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path id="ribbonPath" d="M -200 230 C 300 60, 760 160, 900 420 S 1180 860, 1700 700" fill="none"/>
+        <text><textPath href="#ribbonPath" class="ribbon__text" startOffset="0%">MORE THAN A GAME • OWN THE CHAOS • MAKE IT YOURS • MORE THAN A GAME • OWN THE CHAOS • MAKE IT YOURS • MORE THAN A GAME • OWN THE CHAOS •</textPath></text>
+      </svg>
+      <h2 class="display rv rv--1" id="rv1">More than<br>a game.</h2>
+      <h2 class="display rv rv--2" id="rv2">Own the<br><span class="ghost">chaos.</span></h2>
+      <h2 class="display rv rv--3" id="rv3">Make it<br>yours.</h2>
+      <h2 class="display rv rv--4" id="rv4">Your next obsession<br>starts here.</h2>
+    </div>
+  </section>
+
+  <!-- 04 · PRODUCT -->
+  <section class="product" id="product">
+    <div class="product__bg" aria-hidden="true"></div>
+    <div class="product__grid">
+      <div class="product__intro">
+        <p class="tag" data-reveal>The next chapter is here</p>
+        <h2 class="display product__title" data-reveal id="pTitle">Grand Theft<br>Auto VI</h2>
+        <p class="product__desc" data-reveal>Welcome to Vice City. Discover the world of Jason and Lucia in the newest chapter of Grand Theft Auto.</p>
+        <p class="product__meta" data-reveal><span>Physical edition</span><span>Disc + case</span></p>
+      </div>
+
+      <div class="product__view">
+        <div class="product__anchor" id="caseAnchor"></div>
+        <div class="product__floor" id="productFloor"></div>
+        <div class="product__hint" id="dragHint">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>
+          Drag to explore 360°
+        </div>
+        <div class="zoom" id="zoomCtl">
+          <button aria-label="Zoom out" data-zoom="-1">−</button>
+          <button aria-label="Zoom in" data-zoom="1">+</button>
+        </div>
+      </div>
+
+      <div class="product__info" id="productInfo">
+        <p class="tag" data-reveal>Make it yours</p>
+        <fieldset class="opt" data-reveal>
+          <legend>Choose your edition</legend>
+          <div class="opt__row" id="editionOpts"></div>
+        </fieldset>
+        <fieldset class="opt" data-reveal>
+          <legend>Select your platform</legend>
+          <div class="opt__row" id="platformOpts"></div>
+          <p class="opt__note" id="platformNote"></p>
+        </fieldset>
+
+        <div class="price" data-reveal>
+          <span class="price__label">Starting at</span>
+          <span class="price__value" id="priceValue">—</span>
+          <span class="price__note" id="priceNote"></span>
+        </div>
+        <div class="product__ctas" data-reveal>
+          <button class="btn btn--primary" id="addToCart">Add to Cart</button>
+          <button class="btn btn--ghost" id="buyNow">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="platforms" aria-label="Platforms">
+      <li><img src="assets/logos/ps5.svg" alt="PlayStation 5"></li>
+      <li class="platforms__text">XBOX SERIES X|S</li>
+      <li><img src="assets/logos/vi.svg" alt="VI"></li>
+      <li class="platforms__text">RATING PENDING</li>
+    </ul>
+  </section>
+</main>
+
+<!-- 05 · FOOTER -->
+<footer class="footer">
+  <div class="footer__top">
+    <img src="assets/logos/gta6.svg" alt="GTA VI" class="footer__logo">
+    <nav aria-label="Footer">
+      <a href="#hero" data-scroll="#hero">The Game</a>
+      <a href="#explore" data-scroll="#explore">Explore</a>
+      <a href="#reveal" data-scroll="#reveal">Editions</a>
+      <a href="#product" data-scroll="#product">Buy Now</a>
+    </nav>
+  </div>
+  <p class="footer__legal">Unofficial fan concept for portfolio purposes. Not affiliated with, endorsed or sponsored by Rockstar Games or Take-Two Interactive. Grand Theft Auto, the GTA VI logo and all related marks belong to their respective owners. No products are sold on this page.</p>
+</footer>
+
+<!-- cart drawer -->
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Cart">
+  <div class="drawer__panel">
+    <div class="drawer__head"><h3>Your cart</h3><button id="drawerClose" aria-label="Close cart">✕</button></div>
+    <ul class="drawer__items" id="drawerItems"></ul>
+    <div class="drawer__demo">
+      <strong>Demo checkout</strong>
+      <p>This is a concept site. No checkout is connected and no payment is processed.</p>
+    </div>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="loader" id="loader"><span id="loaderPct">0%</span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module" src="main.js?v=9"></script>
+</body>
+</html>
